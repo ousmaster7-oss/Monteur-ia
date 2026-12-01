@@ -16,3 +16,6 @@ video-agent/**/audio/
 video-agent/**/stills/
 video-agent/**/.render-*.html
 video-agent/**/x.mp4
+video-agent/**/audio2/
+video-agent/**/.render2-*.html
+video-agent/reference/*.wav

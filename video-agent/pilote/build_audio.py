@@ -3,13 +3,14 @@ Usage : python3 build_audio.py <sortie_prefix> <indices phrases séparés par de
 import json, sys, wave
 
 prefix, sel = sys.argv[1], sys.argv[2]
-tl = json.load(open('audio/timeline.json'))
+import os
+tl = json.load(open(os.environ.get('TL', 'audio/timeline.json')))
 if len(sys.argv) > 3:
     tl += json.load(open(sys.argv[3]))
 idx = range(len(tl)) if sel == 'all' else [int(i) for i in sel.split(',')]
 items = [tl[i] for i in idx]
 
-LEAD, GAP, SCENE_GAP, TAIL = 0.5, 0.32, 0.7, 1.2
+LEAD, GAP, SCENE_GAP, TAIL = [float(x) for x in os.environ.get('GAPS', '0.5,0.32,0.7,1.2').split(',')]
 out = wave.open(f'{prefix}.wav', 'wb')
 w0 = wave.open(items[0]['file']); out.setparams(w0.getparams()); rate = w0.getframerate(); w0.close()
 sil = lambda s: b'\x00\x00' * int(s * rate)
