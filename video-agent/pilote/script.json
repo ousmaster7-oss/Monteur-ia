@@ -1,0 +1,41 @@
+{
+  "titre": "Comment parler à une fille sans être gêné : 5 règles simples",
+  "scenes": [
+    {"tag": "", "title": "Tu veux lui parler…", "icon": "thinking-face", "sentences": [
+      "Tu la vois. Tu veux lui parler.",
+      "Et là, ta gorge se serre, et ta tête se vide.",
+      "Rassure-toi : ce n'est pas un manque de charisme. C'est un manque de méthode.",
+      "Moi, c'est Idris. Et voici cinq règles simples pour parler à une fille sans être gêné."
+    ]},
+    {"tag": "Règle 1", "title": "Oublie la phrase parfaite", "icon": "memo", "sentences": [
+      "Règle numéro un : oublie la phrase d'accroche parfaite.",
+      "Personne ne retient ta première phrase. Ce qu'on retient, c'est ton énergie.",
+      "Un simple « salut, moi c'est Idris », dit avec le sourire, vaut mieux que n'importe quelle réplique apprise par cœur."
+    ]},
+    {"tag": "Règle 2", "title": "Parle plus lentement", "icon": "hourglass", "sentences": [
+      "Règle numéro deux : parle plus lentement.",
+      "Quand on est stressé, on accélère. Et parler vite, c'est le premier signe d'un manque d'assurance.",
+      "Ralentis. Fais des pauses. Le silence n'est pas ton ennemi : c'est lui qui donne du poids à tes mots."
+    ]},
+    {"tag": "Règle 3", "title": "Pose des questions ouvertes", "icon": "question", "sentences": [
+      "Règle numéro trois : pose des questions ouvertes.",
+      "Au lieu de demander : tu aimes la musique ? Demande plutôt : qu'est-ce que tu écoutes en ce moment ?",
+      "Une question ouverte, c'est une porte. Une question fermée, c'est un mur."
+    ]},
+    {"tag": "Règle 4", "title": "Écoute vraiment", "icon": "ear", "sentences": [
+      "Règle numéro quatre : écoute vraiment.",
+      "La plupart des gens n'écoutent pas. Ils attendent simplement leur tour pour parler.",
+      "Rebondis sur un détail qu'elle vient de dire. C'est la preuve la plus simple que tu t'intéresses à elle."
+    ]},
+    {"tag": "Règle 5", "title": "Accepte le non avec élégance", "icon": "handshake", "sentences": [
+      "Règle numéro cinq : accepte le non avec élégance.",
+      "Si la conversation ne prend pas, souris, remercie, et pars. Ce n'est pas un échec, c'est de l'entraînement.",
+      "Un homme qui sait partir calmement dégage plus d'assurance que celui qui insiste."
+    ]},
+    {"tag": "À retenir", "title": "Énergie · Lenteur · Questions · Écoute · Élégance", "icon": "books", "sentences": [
+      "Retiens ça : l'énergie plutôt que la phrase parfaite, la lenteur, les questions ouvertes, l'écoute, et l'élégance.",
+      "Si tu veux aller plus loin, j'ai préparé un guide gratuit : trente jours pour parler avec assurance. Le lien est en description.",
+      "Abonne-toi, et à très vite."
+    ]}
+  ]
+}

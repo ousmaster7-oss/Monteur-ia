@@ -9,3 +9,10 @@ node_modules/
 video-agent/.env
 video-agent/.tmp/
 .runtime/
+
+# Rendus et fichiers intermédiaires
+video-agent/**/out/
+video-agent/**/audio/
+video-agent/**/stills/
+video-agent/**/.render-*.html
+video-agent/**/x.mp4
