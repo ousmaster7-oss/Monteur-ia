@@ -1,0 +1,11 @@
+# Outils compilés / téléchargés (recréés par setup.sh)
+tools/
+node_modules/
+.claude/skills/short-editing/engine/node_modules/
+# Généré par le setup du moteur
+.claude/skills/short-editing/assets/music/
+.claude/skills/short-editing/assets/icons/*.png
+# Clés et temporaires
+video-agent/.env
+video-agent/.tmp/
+.runtime/
