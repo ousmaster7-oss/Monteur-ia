@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(node:*)",
+      "Bash(python3:*)",
+      "Bash(yt-dlp:*)",
+      "Bash(whisper-cli:*)",
+      "Bash(bash setup.sh)",
+      "mcp__Shopify__store_info",
+      "mcp__Shopify__use_skill",
+      "mcp__Shopify__graphql_query",
+      "mcp__Shopify__graphql_schema",
+      "mcp__Shopify__theme_bash",
+      "mcp__Shopify__theme_commit",
+      "mcp__Shopify__theme_screenshot"
+    ],
+    "ask": [
+      "mcp__Shopify__theme_publish",
+      "mcp__Shopify__graphql_mutation"
+    ]
+  }
+}
