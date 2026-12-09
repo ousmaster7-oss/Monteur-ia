@@ -10,7 +10,7 @@ mkdir -p tools
 ln -sf "$PWD/tools/whisper.cpp/build/bin/whisper-cli" /usr/local/bin/whisper-cli
 M=/root/.cache/whisper-cpp/ggml-large-v3-turbo-q5_0.bin
 mkdir -p "$(dirname "$M")"
-[ -s "$M" ] || curl -L --fail -s -o "$M" https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
+[ -s "$M" ] || curl -L --fail -s --retry 5 --retry-delay 5 --retry-all-errors -o "$M" https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin
 C=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)
 [ -n "$C" ] && ln -sf "$C" /usr/bin/chromium
 node .claude/skills/short-editing/engine/setup.mjs --check >/dev/null || node .claude/skills/short-editing/engine/setup.mjs
