@@ -23,3 +23,6 @@ video-agent/reference/*.wav
 # Vidéos sources et rendus (lourds, et contenus tiers)
 video-agent/takes/**/*.mp4
 video-agent/takes/**/overlays/
+video-agent/tuto-commande/screens/
+video-agent/tuto-commande/out/
+video-agent/tuto-commande/audio/
