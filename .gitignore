@@ -19,3 +19,7 @@ video-agent/**/x.mp4
 video-agent/**/audio2/
 video-agent/**/.render2-*.html
 video-agent/reference/*.wav
+
+# Vidéos sources et rendus (lourds, et contenus tiers)
+video-agent/takes/**/*.mp4
+video-agent/takes/**/overlays/
