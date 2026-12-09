@@ -8,9 +8,10 @@ const pages = {
 .w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .logo{width:860px}.line{width:160px;height:5px;background:#92C135;border-radius:5px;margin:56px 0 46px}
 .prod{font-size:44px;font-weight:600;color:#555;margin-bottom:22px}
-.pre{font-size:62px;font-weight:700;color:#0A4025}
-.url{margin-top:40px;font-size:54px;font-weight:700;color:#fff;background:#6B9A2E;padding:26px 56px;border-radius:999px}</style>
-<div class="w"><img class="logo" src="${LOGO}"><div class="line"></div><div class="prod">Mixa Crème Niacinamide · 400 ml</div><div class="pre">Disponible dès maintenant</div><div class="url">djolofboutiksn.com</div></div>`,
+.pre{font-size:64px;font-weight:800;color:#0A4025}
+.chez{font-size:52px;font-weight:600;color:#0A4025;margin-top:18px;font-style:italic}
+.url{margin-top:22px;font-size:54px;font-weight:700;color:#fff;background:#6B9A2E;padding:26px 56px;border-radius:999px}</style>
+<div class="w"><img class="logo" src="${LOGO}"><div class="line"></div><div class="prod">Mixa Crème Niacinamide · 400 ml</div><div class="pre">Disponible dès maintenant</div><div class="chez">chez</div><div class="url">djolofboutiksn.com</div></div>`,
 };
 (async () => {
   fs.mkdirSync(path.join(__dirname, 'overlays'), { recursive: true });

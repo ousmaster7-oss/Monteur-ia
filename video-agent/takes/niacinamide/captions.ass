@@ -1,0 +1,99 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Display Black,84,&H00FFFFFF,&H00FFFFFF,&H00101010,&H90000000,-1,0,0,0,100,100,1,0,1,7,4,2,60,60,840,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.05,0:00:00.16,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}DU{\c&H00FFFFFF&} COUP
+Dialogue: 0,0:00:00.16,0:00:00.47,Cap,,0,0,0,,DU {\c&H0035C192&}COUP{\c&H00FFFFFF&}
+Dialogue: 0,0:00:00.42,0:00:00.67,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}J'AI{\c&H00FFFFFF&} REÇU LA
+Dialogue: 0,0:00:00.67,0:00:00.87,Cap,,0,0,0,,J'AI {\c&H0035C192&}REÇU{\c&H00FFFFFF&} LA
+Dialogue: 0,0:00:00.87,0:00:00.97,Cap,,0,0,0,,J'AI REÇU {\c&H0035C192&}LA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:00.92,0:00:01.23,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}CRÈME{\c&H00FFFFFF&} À LA
+Dialogue: 0,0:00:01.23,0:00:01.28,Cap,,0,0,0,,CRÈME {\c&H0035C192&}À{\c&H00FFFFFF&} LA
+Dialogue: 0,0:00:01.28,0:00:01.38,Cap,,0,0,0,,CRÈME À {\c&H0035C192&}LA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.33,0:00:01.99,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}NIACINAMIDE{\c&H00FFFFFF&} DE
+Dialogue: 0,0:00:01.99,0:00:02.04,Cap,,0,0,0,,NIACINAMIDE {\c&H0035C192&}DE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.99,0:00:02.28,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}CHEZ{\c&H00FFFFFF&} MIXA
+Dialogue: 0,0:00:02.28,0:00:02.60,Cap,,0,0,0,,CHEZ {\c&H0035C192&}MIXA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.55,0:00:02.68,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}QUI{\c&H00FFFFFF&} NOUS PROMET
+Dialogue: 0,0:00:02.68,0:00:02.89,Cap,,0,0,0,,QUI {\c&H0035C192&}NOUS{\c&H00FFFFFF&} PROMET
+Dialogue: 0,0:00:02.89,0:00:03.07,Cap,,0,0,0,,QUI NOUS {\c&H0035C192&}PROMET{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.02,0:00:03.27,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}JUSQU'À{\c&H00FFFFFF&} 48 HEURES
+Dialogue: 0,0:00:03.27,0:00:03.48,Cap,,0,0,0,,JUSQU'À {\c&H0035C192&}48{\c&H00FFFFFF&} HEURES
+Dialogue: 0,0:00:03.48,0:00:03.69,Cap,,0,0,0,,JUSQU'À 48 {\c&H0035C192&}HEURES{\c&H00FFFFFF&}
+Dialogue: 0,0:00:03.64,0:00:04.40,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}D'HYDRATATION{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.35,0:00:04.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}J'AI{\c&H00FFFFFF&} VU QU'ELLE
+Dialogue: 0,0:00:04.48,0:00:04.56,Cap,,0,0,0,,J'AI {\c&H0035C192&}VU{\c&H00FFFFFF&} QU'ELLE
+Dialogue: 0,0:00:04.56,0:00:04.87,Cap,,0,0,0,,J'AI VU {\c&H0035C192&}QU'ELLE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.82,0:00:04.96,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}EST{\c&H00FFFFFF&} COMPOSÉE DE
+Dialogue: 0,0:00:04.96,0:00:05.28,Cap,,0,0,0,,EST {\c&H0035C192&}COMPOSÉE{\c&H00FFFFFF&} DE
+Dialogue: 0,0:00:05.28,0:00:05.36,Cap,,0,0,0,,EST COMPOSÉE {\c&H0035C192&}DE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.31,0:00:05.90,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}NIACINAMIDE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:05.85,0:00:06.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}DE{\c&H00FFFFFF&} VITAMINE C
+Dialogue: 0,0:00:06.00,0:00:06.39,Cap,,0,0,0,,DE {\c&H0035C192&}VITAMINE{\c&H00FFFFFF&} C
+Dialogue: 0,0:00:06.39,0:00:06.44,Cap,,0,0,0,,DE VITAMINE {\c&H0035C192&}C{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.39,0:00:06.58,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}ET{\c&H00FFFFFF&} DE BEURRE
+Dialogue: 0,0:00:06.58,0:00:06.64,Cap,,0,0,0,,ET {\c&H0035C192&}DE{\c&H00FFFFFF&} BEURRE
+Dialogue: 0,0:00:06.64,0:00:06.92,Cap,,0,0,0,,ET DE {\c&H0035C192&}BEURRE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.87,0:00:07.07,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}DE{\c&H00FFFFFF&} KARITÉ
+Dialogue: 0,0:00:07.07,0:00:07.58,Cap,,0,0,0,,DE {\c&H0035C192&}KARITÉ{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.53,0:00:07.87,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}DONC{\c&H00FFFFFF&}
+Dialogue: 0,0:00:07.82,0:00:08.04,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}ELLE{\c&H00FFFFFF&} AIDE À
+Dialogue: 0,0:00:08.04,0:00:08.23,Cap,,0,0,0,,ELLE {\c&H0035C192&}AIDE{\c&H00FFFFFF&} À
+Dialogue: 0,0:00:08.23,0:00:08.31,Cap,,0,0,0,,ELLE AIDE {\c&H0035C192&}À{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.26,0:00:08.79,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}HYDRATER{\c&H00FFFFFF&}
+Dialogue: 0,0:00:08.74,0:00:09.15,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}NOURRIR{\c&H00FFFFFF&} ET DONNER
+Dialogue: 0,0:00:09.15,0:00:09.30,Cap,,0,0,0,,NOURRIR {\c&H0035C192&}ET{\c&H00FFFFFF&} DONNER
+Dialogue: 0,0:00:09.30,0:00:09.56,Cap,,0,0,0,,NOURRIR ET {\c&H0035C192&}DONNER{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.51,0:00:09.66,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}DE{\c&H00FFFFFF&} L'ÉCLAT À
+Dialogue: 0,0:00:09.66,0:00:09.99,Cap,,0,0,0,,DE {\c&H0035C192&}L'ÉCLAT{\c&H00FFFFFF&} À
+Dialogue: 0,0:00:09.99,0:00:10.07,Cap,,0,0,0,,DE L'ÉCLAT {\c&H0035C192&}À{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.02,0:00:10.25,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}LA{\c&H00FFFFFF&} PEAU
+Dialogue: 0,0:00:10.25,0:00:10.70,Cap,,0,0,0,,LA {\c&H0035C192&}PEAU{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.65,0:00:10.80,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}EST-CE{\c&H00FFFFFF&} QUE J'AI
+Dialogue: 0,0:00:10.80,0:00:10.89,Cap,,0,0,0,,EST-CE {\c&H0035C192&}QUE{\c&H00FFFFFF&} J'AI
+Dialogue: 0,0:00:10.89,0:00:10.99,Cap,,0,0,0,,EST-CE QUE {\c&H0035C192&}J'AI{\c&H00FFFFFF&}
+Dialogue: 0,0:00:10.94,0:00:11.17,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}BESOIN{\c&H00FFFFFF&} DE PARLER?
+Dialogue: 0,0:00:11.17,0:00:11.22,Cap,,0,0,0,,BESOIN {\c&H0035C192&}DE{\c&H00FFFFFF&} PARLER?
+Dialogue: 0,0:00:11.22,0:00:11.54,Cap,,0,0,0,,BESOIN DE {\c&H0035C192&}PARLER?{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.49,0:00:11.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}JE{\c&H00FFFFFF&} NE PENSE
+Dialogue: 0,0:00:11.60,0:00:11.66,Cap,,0,0,0,,JE {\c&H0035C192&}NE{\c&H00FFFFFF&} PENSE
+Dialogue: 0,0:00:11.66,0:00:11.81,Cap,,0,0,0,,JE NE {\c&H0035C192&}PENSE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.76,0:00:12.08,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}PAS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.03,0:00:12.37,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}REGARDEZ{\c&H00FFFFFF&} LA
+Dialogue: 0,0:00:12.37,0:00:12.37,Cap,,0,0,0,,REGARDEZ {\c&H0035C192&}LA{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.32,0:00:12.72,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}DIFFÉRENCE{\c&H00FFFFFF&} ENTRE
+Dialogue: 0,0:00:12.72,0:00:12.88,Cap,,0,0,0,,DIFFÉRENCE {\c&H0035C192&}ENTRE{\c&H00FFFFFF&}
+Dialogue: 0,0:00:12.83,0:00:12.99,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}MES{\c&H00FFFFFF&} DEUX BRAS
+Dialogue: 0,0:00:12.99,0:00:13.17,Cap,,0,0,0,,MES {\c&H0035C192&}DEUX{\c&H00FFFFFF&} BRAS
+Dialogue: 0,0:00:13.17,0:00:13.46,Cap,,0,0,0,,MES DEUX {\c&H0035C192&}BRAS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.41,0:00:13.60,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}J'AIME{\c&H00FFFFFF&} BEAUCOUP
+Dialogue: 0,0:00:13.60,0:00:13.93,Cap,,0,0,0,,J'AIME {\c&H0035C192&}BEAUCOUP{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.88,0:00:14.00,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}CET{\c&H00FFFFFF&} EFFET
+Dialogue: 0,0:00:14.00,0:00:14.19,Cap,,0,0,0,,CET {\c&H0035C192&}EFFET{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.14,0:00:14.55,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}LUMINEUX{\c&H00FFFFFF&}
+Dialogue: 0,0:00:14.50,0:00:14.76,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}MAIS{\c&H00FFFFFF&} SANS L'EFFET
+Dialogue: 0,0:00:14.76,0:00:14.82,Cap,,0,0,0,,MAIS {\c&H0035C192&}SANS{\c&H00FFFFFF&} L'EFFET
+Dialogue: 0,0:00:14.82,0:00:15.06,Cap,,0,0,0,,MAIS SANS {\c&H0035C192&}L'EFFET{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.01,0:00:15.47,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}GRAS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.42,0:00:15.48,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}ON{\c&H00FFFFFF&} N'A PLUS
+Dialogue: 0,0:00:15.48,0:00:15.60,Cap,,0,0,0,,ON {\c&H0035C192&}N'A{\c&H00FFFFFF&} PLUS
+Dialogue: 0,0:00:15.60,0:00:15.76,Cap,,0,0,0,,ON N'A {\c&H0035C192&}PLUS{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.71,0:00:16.18,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}D'EXCUSES{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.13,0:00:16.50,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}FRANCHEMENT{\c&H00FFFFFF&} CET
+Dialogue: 0,0:00:16.50,0:00:16.58,Cap,,0,0,0,,FRANCHEMENT {\c&H0035C192&}CET{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.53,0:00:16.74,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}HIVER{\c&H00FFFFFF&} ON DIT
+Dialogue: 0,0:00:16.74,0:00:16.83,Cap,,0,0,0,,HIVER {\c&H0035C192&}ON{\c&H00FFFFFF&} DIT
+Dialogue: 0,0:00:16.83,0:00:16.97,Cap,,0,0,0,,HIVER ON {\c&H0035C192&}DIT{\c&H00FFFFFF&}
+Dialogue: 0,0:00:16.92,0:00:17.12,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}BYE{\c&H00FFFFFF&} BYE À
+Dialogue: 0,0:00:17.12,0:00:17.29,Cap,,0,0,0,,BYE {\c&H0035C192&}BYE{\c&H00FFFFFF&} À
+Dialogue: 0,0:00:17.29,0:00:17.30,Cap,,0,0,0,,BYE BYE {\c&H0035C192&}À{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.25,0:00:17.39,Cap,,0,0,0,,{\fscx82\fscy82\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}{\c&H0035C192&}LA{\c&H00FFFFFF&} GRISAILLE
+Dialogue: 0,0:00:17.39,0:00:17.96,Cap,,0,0,0,,LA {\c&H0035C192&}GRISAILLE{\c&H00FFFFFF&}
