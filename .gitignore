@@ -26,3 +26,5 @@ video-agent/takes/**/overlays/
 video-agent/tuto-commande/screens/
 video-agent/tuto-commande/out/
 video-agent/tuto-commande/audio/
+video-agent/takes/**/*.wav
+video-agent/takes/**/words.json
