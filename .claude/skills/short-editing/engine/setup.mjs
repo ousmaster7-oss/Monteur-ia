@@ -92,8 +92,9 @@ if (!exists(W.modelPath())) {
 
 // 5. music beds and icons, both generated on this computer
 const env = { ...process.env, CHROME_PATH: process.env.CHROME_PATH || CHROME };
-const beds = JSON.parse(fs.readFileSync(path.join(SKILL, 'assets/music/tracks.json'), 'utf8'));
-const ids = (Array.isArray(beds) ? beds : beds.tracks || []).map(t => t.id).filter(Boolean);
+const TRACKS = path.join(SKILL, 'assets/music/tracks.json');
+const beds = exists(TRACKS) ? JSON.parse(fs.readFileSync(TRACKS, 'utf8')) : null; // absent on a fresh clone: generate the library
+const ids = beds ? (Array.isArray(beds) ? beds : beds.tracks || []).map(t => t.id).filter(Boolean) : JSON.parse(fs.readFileSync(path.join(ENGINE, 'music.mjs'), 'utf8').match(/LIBRARY = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
 const noBed = ids.filter(id => !exists(path.join(SKILL, 'assets/music', `${id}.mp3`)));
 if (noBed.length) {
   missing++;
