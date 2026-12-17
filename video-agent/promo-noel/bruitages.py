@@ -165,11 +165,20 @@ def hmm(d=.75):  # « hmm ? » bouche fermée, qui monte comme une question (voi
     e = np.minimum(1, t / .06) * np.clip((d - t) / .12, 0, 1)
     return v / (np.abs(v).max() + 1e-9) * e
 
+def bzzz(d=.5):  # courant électrique : bourdonnement qui grésille + petites étincelles
+    t = T(d); fr = 95 * (1 + .04 * np.sin(2 * np.pi * 31 * t))
+    saw = 2 * ((np.cumsum(fr) / SR) % 1) - 1; am = .55 + .45 * (rng.random(len(t)) > .35).astype(float)
+    am = np.convolve(am, np.ones(220) / 220, 'same')
+    s = np.tanh(3 * saw) * am * .6 + hp(NZ[:len(t)], .6) * am * .35
+    for _ in range(14):
+        k = int(rng.random() * (len(t) - 900)); c = hp(NZ[k:k + 900], .5) * np.exp(-np.arange(900) / 120); s[k:k + 900] += c * .5
+    return s * np.minimum(1, t / .02) * np.clip((d - t) / .05, 0, 1)
+
 SONS = dict(chute=chute, boum=boum, boing=boing, swish=swish, whoosh=whoosh, swipe=swipe, dechirure=dechirure, pop=pop,
             ding=ding, scintille=scintille, caisse=caisse, moteur=moteur, klaxon=klaxon, grelots=grelots,
-            moteur_accel=moteur_accel, moteur_loin=moteur_loin, freins=freins, petard=petard, foule=foule, levier=levier, rouleaux=rouleaux, clac=clac, tremble=tremble, jackpot=jackpot, touche=touche, hmm=hmm)
+            moteur_accel=moteur_accel, moteur_loin=moteur_loin, freins=freins, petard=petard, foule=foule, levier=levier, rouleaux=rouleaux, clac=clac, tremble=tremble, jackpot=jackpot, touche=touche, hmm=hmm, bzzz=bzzz)
 GAIN = dict(chute=.7, boum=1, boing=.8, swish=.6, whoosh=.7, swipe=.7, dechirure=.8, pop=.55, ding=.6, scintille=.45, caisse=.8, moteur=.7, klaxon=.6, grelots=.5,
-            moteur_accel=.8, moteur_loin=.6, freins=.55, petard=.9, foule=.7, levier=.7, rouleaux=.5, clac=.75, tremble=.7, jackpot=.6, touche=.5, hmm=.8)
+            moteur_accel=.8, moteur_loin=.6, freins=.55, petard=.9, foule=.7, levier=.7, rouleaux=.5, clac=.75, tremble=.7, jackpot=.6, touche=.5, hmm=.8, bzzz=.6)
 for e in EV:
     t, k = e[0], e[1]; g = (e[2] if len(e) > 2 else 1) * GAIN[k]; s = SONS[k]() * g
     i = int(t * SR); pan = {'swipe': .3, 'moteur': 0, 'swish': -.2}.get(k, 0)
