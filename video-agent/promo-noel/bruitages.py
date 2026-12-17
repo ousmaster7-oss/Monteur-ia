@@ -79,9 +79,86 @@ def grelots(d=1.3):
         k = int(j * .11 * SR); s[k:k + len(g)] += g[:len(s) - k]
     return s * np.linspace(1, .6, len(s))
 
+def moteur_accel(d=1.0):  # moteur qui monte dans les tours
+    t = T(d); fr = 45 * (1 + 2.2 * (t / d) ** 1.4); saw = 2 * ((np.cumsum(fr) / SR) % 1) - 1
+    s = lp(saw * (1 + .45 * np.sin(2 * np.pi * fr * .5 / SR * np.arange(len(t)))), .06 + .12 * t / d) + lp(NZ[:len(t)], .06) * .35
+    return s * np.minimum(1, t / .05) * (.6 + .4 * t / d) * 1.6
+def moteur_loin(d=1.0):  # moteur qui s'éloigne
+    t = T(d); fr = 110 - 35 * t / d; saw = 2 * ((np.cumsum(fr) / SR) % 1) - 1
+    return lp(saw, .1) * np.exp(-t / (d * .4)) * 1.5
+def freins(d=.6):  # crissement de pneus
+    t = T(d); j = np.cumsum(rng.standard_normal(len(t))) / SR * 900
+    s = sum(a * np.sin(2 * np.pi * (fq * t + j * k)) for fq, a, k in ((2750, 1, 1), (3420, .6, 1.3), (5600, .25, 1.7)))
+    flut = 1 + .35 * np.sin(2 * np.pi * 38 * t)
+    return (s / 1.8 * flut + hp(NZ[:len(t)], .95) * .25) * np.minimum(1, t / .03) * np.minimum(1, (d - t) / .12) * .8
+def petard():
+    t = T(.7); bang = lp(NZ[:len(t)], .5) * np.exp(-t / .045) * 1.6 + np.sin(2 * np.pi * np.cumsum(60 + 90 * np.exp(-t / .02)) / SR) * np.exp(-t / .09)
+    cr = np.zeros(len(t))
+    for _ in range(26):
+        k = int((.05 + rng.random() * .5) * SR); g = hp(NZ[k % 4000:k % 4000 + 300], .7) * np.exp(-np.arange(300) / 40)
+        cr[k:k + 300] += g[:len(cr) - k] * (.3 + .4 * rng.random())
+    return np.tanh(bang + cr * .8)
+def res(x, fc, q=8.0):  # résonateur (formant) à fréquence variable
+    y = np.zeros_like(x); y1 = y2 = 0.0
+    for i in range(len(x)):
+        w = 2 * np.pi * fc[i] / SR; r = 1 - w / q / 2; c = 2 * r * np.cos(w)
+        y0 = x[i] * (1 - r) + c * y1 - r * r * y2; y2, y1 = y1, y0; y[i] = y0
+    return y
+def foule(d=1.1):  # foule qui crie « ouais » (voix synthétiques)
+    n = int(SR * d); s = np.zeros(n)
+    for v in range(18):
+        dur = .45 + rng.random() * .5; m = int(dur * SR); t = np.arange(m) / SR
+        p0 = rng.choice([130, 170, 220, 260, 300]) * (1 + .1 * rng.standard_normal())
+        f0 = p0 * (1 + .25 * np.minimum(1, t / .15)) * (1 - .12 * t / dur)
+        src = (2 * ((np.cumsum(f0) / SR) % 1) - 1) + .15 * rng.standard_normal(m)
+        k = np.minimum(1, t / .14)  # « w » -> « è »
+        v1 = res(src, 300 + 300 * k, 6) * 1.0 + res(src, 700 + 1150 * k, 9) * .6 + res(src, 2500 + 100 * k, 12) * .25
+        e = np.minimum(1, t / .03) * np.minimum(1, (dur - t) / .18).clip(0)
+        o = int(rng.random() * .18 * SR); s[o:o + m] += (v1 * e)[:n - o] * (.5 + .5 * rng.random())
+    t = T(d); roar = res(NZ[:n] * 1.0, np.full(n, 900.0), 2.5) * np.sin(np.pi * np.minimum(1, t / d)) * .5
+    s = s / (np.abs(s).max() + 1e-9) + roar / (np.abs(roar).max() + 1e-9) * .35
+    for _ in range(14):
+        k = int((.15 + rng.random() * .8) * SR); c = hp(NZ[k % 5000:k % 5000 + 700], .85) * np.exp(-np.arange(700) / 90)
+        s[k:k + 700] += c[:n - k] * .25
+    return s * .9
+def levier():  # manette qui s'abaisse (cliquets) + butée
+    s = np.zeros(int(SR * .55))
+    for j in range(7):
+        t = T(.025); c = np.sin(2 * np.pi * (1900 - j * 90) * t) * np.exp(-t / .005) + hp(NZ[j * 50:j * 50 + len(t)], .8) * np.exp(-t / .004) * .5
+        k = int(j * .045 * SR); s[k:k + len(c)] += c * .7
+    b = boum()[:int(SR * .25)] * .6; k = int(.34 * SR); s[k:k + len(b)] += b[:len(s) - k]
+    return s
+def rouleaux(d=1.8):  # rouleaux qui tournent puis ralentissent
+    n = int(SR * d); s = np.zeros(n); t0 = 0.0
+    while t0 < d:
+        rate = 30 * (1 - .55 * (t0 / d) ** 2); t = T(.02)
+        c = np.sin(2 * np.pi * 2600 * t) * np.exp(-t / .004) * .5 + hp(NZ[int(t0 * 997) % 9000:int(t0 * 997) % 9000 + len(t)], .7) * np.exp(-t / .003) * .4
+        k = int(t0 * SR); s[k:k + len(c)] += c[:n - k]; t0 += 1 / rate
+    t = T(d); whir = lp(NZ[:n], .04) * .5
+    return (s + whir) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .2).clip(0)
+def clac():
+    t = T(.18); return np.sin(2 * np.pi * np.cumsum(900 * np.exp(-t / .01) + 180) / SR) * np.exp(-t / .03) + hp(NZ[:len(t)], .6) * np.exp(-t / .006) * .7
+def tremble():  # la boîte qui tremble (petits coups)
+    s = np.zeros(int(SR * .6))
+    for j in range(9):
+        t = T(.05); c = np.sin(2 * np.pi * (140 + 30 * (j % 3)) * t) * np.exp(-t / .015) + lp(NZ[j * 90:j * 90 + len(t)], .3) * np.exp(-t / .01) * .5
+        k = int(j * .065 * SR); s[k:k + len(c)] += c * (.5 + .1 * (j % 2))
+    return s
+def jackpot():
+    s = np.zeros(int(SR * 1.8))
+    for i, m in enumerate((84, 88, 91, 96, 100, 103)):
+        g = np.sin(2 * np.pi * f(m) * T(.9)) * np.exp(-T(.9) / .3) + .4 * np.sin(2 * np.pi * f(m) * 2.76 * T(.9)) * np.exp(-T(.9) / .08)
+        k = int(i * .07 * SR); s[k:k + len(g)] += g * .45
+    for _ in range(40):
+        k = int((.2 + rng.random() * 1.3) * SR); c = np.sin(2 * np.pi * (3500 + 2500 * rng.random()) * T(.06)) * np.exp(-T(.06) / .012)
+        s[k:k + len(c)] += c[:len(s) - k] * (.15 + .2 * rng.random())
+    return s
+
 SONS = dict(chute=chute, boum=boum, boing=boing, swish=swish, whoosh=whoosh, swipe=swipe, dechirure=dechirure, pop=pop,
-            ding=ding, scintille=scintille, caisse=caisse, moteur=moteur, klaxon=klaxon, grelots=grelots)
-GAIN = dict(chute=.7, boum=1, boing=.8, swish=.6, whoosh=.7, swipe=.7, dechirure=.8, pop=.55, ding=.6, scintille=.45, caisse=.8, moteur=.7, klaxon=.6, grelots=.5)
+            ding=ding, scintille=scintille, caisse=caisse, moteur=moteur, klaxon=klaxon, grelots=grelots,
+            moteur_accel=moteur_accel, moteur_loin=moteur_loin, freins=freins, petard=petard, foule=foule, levier=levier, rouleaux=rouleaux, clac=clac, tremble=tremble, jackpot=jackpot)
+GAIN = dict(chute=.7, boum=1, boing=.8, swish=.6, whoosh=.7, swipe=.7, dechirure=.8, pop=.55, ding=.6, scintille=.45, caisse=.8, moteur=.7, klaxon=.6, grelots=.5,
+            moteur_accel=.8, moteur_loin=.6, freins=.55, petard=.9, foule=.7, levier=.7, rouleaux=.5, clac=.75, tremble=.7, jackpot=.6)
 for e in EV:
     t, k = e[0], e[1]; g = (e[2] if len(e) > 2 else 1) * GAIN[k]; s = SONS[k]() * g
     i = int(t * SR); pan = {'swipe': .3, 'moteur': 0, 'swish': -.2}.get(k, 0)
