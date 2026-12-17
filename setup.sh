@@ -4,6 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 pip install -q -U yt-dlp
+pip install -q "rembg[cpu]" || echo "rembg non installé"
 mkdir -p tools
 [ -d tools/whisper.cpp ] || git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp.git tools/whisper.cpp
 [ -x tools/whisper.cpp/build/bin/whisper-cli ] || { cmake -S tools/whisper.cpp -B tools/whisper.cpp/build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build tools/whisper.cpp/build -j"$(nproc)" --target whisper-cli >/dev/null; }
