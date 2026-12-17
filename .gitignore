@@ -28,3 +28,6 @@ video-agent/tuto-commande/out/
 video-agent/tuto-commande/audio/
 video-agent/takes/**/*.wav
 video-agent/takes/**/words.json
+video-agent/promo-noel/out/
+video-agent/promo-noel/audio/
+video-agent/promo-noel/produits/src/
