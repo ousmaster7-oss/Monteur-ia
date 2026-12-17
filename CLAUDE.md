@@ -12,3 +12,15 @@ Boutique de cosmétiques en ligne à Dakar : https://djolofboutiksn.com (Shopify
 - Logo : video-agent/marque/logo-transparent.png.
 - Livraison Dakar : moins de 12h (lun-sam, hors dimanches et jours fériés). Régions : 48h. Paiement à la livraison à Dakar (espèces, Wave, Orange Money), avant l'envoi dans les régions. WhatsApp : +221 76 144 23 02.
 - Fin des vidéos : logo + « Disponible dès maintenant » + djolofboutiksn.com. Prix seulement si le propriétaire le demande.
+
+## Signature vidéo Djolof Boutik (promos)
+Demandée par le propriétaire le 17/12/2026 pour toutes les futures promos.
+- Rythme rapide : plans de 0,4 à 1 s, texte animé (rebond, zoom, glissement). Transitions variées, jamais deux fois la même à la suite.
+- Un bruitage à chaque changement de plan. Bruitages générés ici (video-agent/promo-noel/bruitages.py), aucun son protégé.
+- Pas de musique dans le fichier : le propriétaire ajoute un son tendance dans TikTok/Instagram. Bruitages vers -20 LUFS (environ 6 dB sous la musique).
+- Couleurs vidéo : vert sapin #2F3B28 / #1F2A18, vert clair #D9E4C8, crème #F3F5EE. Accents selon l'occasion (rouge et or à Noël). Jamais d'orange.
+- Police des titres épaisse et arrondie (Fredoka 700, video-agent/promo-noel/fonts/). Texte toujours lisible, jamais coupé, dans la zone sûre (x 80 à 920, y 250 à 1450 sur 1080x1920), loin des boutons TikTok/Instagram.
+- Logo au début, djolofboutiksn.com à la fin.
+- Un NOUVEAU concept à chaque vidéo, adapté à l'occasion (Tabaski, Saint-Valentin, Black Friday, nouveautés…). Ne jamais recopier une vidéo de référence ni une vidéo précédente scène par scène.
+- Avant de livrer : planche contact (1 image/s) de la vidéo et de la référence, et vérification qu'aucune scène ne la copie.
+- Exemple : video-agent/promo-noel/cadeau.cjs (« Le Cadeau Djolof »).
