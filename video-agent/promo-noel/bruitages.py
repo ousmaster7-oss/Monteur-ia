@@ -174,11 +174,17 @@ def bzzz(d=.5):  # courant électrique : bourdonnement qui grésille + petites �
         k = int(rng.random() * (len(t) - 900)); c = hp(NZ[k:k + 900], .5) * np.exp(-np.arange(900) / 120); s[k:k + 900] += c * .5
     return s * np.minimum(1, t / .02) * np.clip((d - t) / .05, 0, 1)
 
+def tampon():  # tampon encreur posé fort : choc sourd + claquement de papier
+    t = T(.4); ph = 2 * np.pi * np.cumsum(70 + 90 * np.exp(-t / .02)) / SR
+    th = np.sin(ph) * np.exp(-t / .09)
+    sl = hp(NZ[:len(t)], .8) * np.exp(-t / .012) * .55
+    return np.tanh(1.6 * (th + sl))
+
 SONS = dict(chute=chute, boum=boum, boing=boing, swish=swish, whoosh=whoosh, swipe=swipe, dechirure=dechirure, pop=pop,
             ding=ding, scintille=scintille, caisse=caisse, moteur=moteur, klaxon=klaxon, grelots=grelots,
-            moteur_accel=moteur_accel, moteur_loin=moteur_loin, freins=freins, petard=petard, foule=foule, levier=levier, rouleaux=rouleaux, clac=clac, tremble=tremble, jackpot=jackpot, touche=touche, hmm=hmm, bzzz=bzzz)
+            moteur_accel=moteur_accel, moteur_loin=moteur_loin, freins=freins, petard=petard, foule=foule, levier=levier, rouleaux=rouleaux, clac=clac, tremble=tremble, jackpot=jackpot, touche=touche, hmm=hmm, bzzz=bzzz, tampon=tampon)
 GAIN = dict(chute=.7, boum=1, boing=.8, swish=.6, whoosh=.7, swipe=.7, dechirure=.8, pop=.55, ding=.6, scintille=.45, caisse=.8, moteur=.7, klaxon=.6, grelots=.5,
-            moteur_accel=.8, moteur_loin=.6, freins=.55, petard=.9, foule=.7, levier=.7, rouleaux=.5, clac=.75, tremble=.7, jackpot=.6, touche=.5, hmm=.8, bzzz=.6)
+            moteur_accel=.8, moteur_loin=.6, freins=.55, petard=.9, foule=.7, levier=.7, rouleaux=.5, clac=.75, tremble=.7, jackpot=.6, touche=.5, hmm=.8, bzzz=.6, tampon=1)
 for e in EV:
     t, k = e[0], e[1]; g = (e[2] if len(e) > 2 else 1) * GAIN[k]; s = SONS[k]() * g
     i = int(t * SR); pan = {'swipe': .3, 'moteur': 0, 'swish': -.2}.get(k, 0)
