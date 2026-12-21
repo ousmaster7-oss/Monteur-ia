@@ -24,3 +24,7 @@ Demandée par le propriétaire le 17/12/2026 pour toutes les futures promos.
 - Un NOUVEAU concept à chaque vidéo, adapté à l'occasion (Tabaski, Saint-Valentin, Black Friday, nouveautés…). Ne jamais recopier une vidéo de référence ni une vidéo précédente scène par scène.
 - Avant de livrer : planche contact (1 image/s) de la vidéo et de la référence, et vérification qu'aucune scène ne la copie.
 - Exemple : video-agent/promo-noel/cadeau.cjs (« Le Cadeau Djolof »).
+
+## Bibliothèque de styles (demande du propriétaire du 21/12/2026)
+- Quand le propriétaire envoie une vidéo dont il aime le montage : l'analyser (planche contact, structure minutée, typo, couleurs, transitions, son) et l'enregistrer dans `video-agent/styles/NN-nom/` (`fiche.md` + planches + vidéo), puis ajouter une ligne au tableau de `video-agent/styles/README.md`.
+- Avant chaque nouvelle vidéo : relire `video-agent/styles/README.md` et proposer le style qui convient. S'inspirer des techniques, jamais recopier les scènes, textes ou l'identité d'une autre marque.

@@ -1,0 +1,11 @@
+# Bibliothèque de styles de montage
+
+Le propriétaire envoie les vidéos dont il aime le montage. Chacune est analysée et rangée ici, dans un dossier numéroté :
+`fiche.md` (structure minutée, typo, couleurs, transitions, son, ce qu'on reprend, ce qu'on ne copie pas) + planches contact (+ la vidéo de référence).
+
+Avant chaque nouvelle vidéo : relire cette liste, proposer le ou les styles qui conviennent, s'inspirer des **techniques**, jamais des scènes (règle du CLAUDE.md).
+
+| N° | Style | Source | Idéal pour | Besoin de tournage ? |
+|---|---|---|---|---|
+| 00 | [Promo voix off + écrans texte](00-djolof-promo-noel-v3/fiche.md) | Djolof Boutik, Noël 2026 (validée) | Annonce d'une promo, code, dates, conditions | Quelques plans de personnes (ou existants) |
+| 01 | [Jeu filmé + générique typographique 3 couleurs](01-skin-biology-jeu-du-mime/fiche.md) | Skin Biology, « Le jeu du mime » | Série engageante, faire connaître des produits par le jeu | Oui : 3 participantes, salon, 2 angles |
