@@ -237,7 +237,7 @@ function home(){
   const zero=actives().filter(p=>!(p.qty>0)).length;
   const cr=debts();const crT=cr.reduce((t,s)=>t+s.rest,0);
   after=()=>{$('#acTabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){S.act=t.dataset.t;$('#acTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));$('#acList').innerHTML=activity()}})};
-  return `${!db?'<div class="banner r">Les données ne sont pas disponibles ici. Ouvre la page connecté à ton compte Claude pour enregistrer tes ventes.</div>':''}
+  return `${!db?'<div class="banner r">Les données ne sont pas disponibles ici. Ouvre la page connecté à ton compte Claude pour enregistrer tes ventes.</div>':''}${S.noAccess?'<div class="banner r"><b>Aucune donnée visible ici.</b> Tes ventes et ton stock sont en sécurité, mais cette fenêtre n\'est pas reconnue comme le compte propriétaire. Ouvre le lien de la caisse sur claude.ai, dans Chrome ou Edge, connecté à ton compte Claude.</div>':''}
   ${db&&actives().length&&zero>actives().length*0.6?`<div class="banner"><b>Première étape : compte ton stock.</b> ${zero} produits sont à 0. Va dans <b>Plus › Inventaire</b> et saisis les vraies quantités.</div>`:''}
   <section class="card hero"><div class="lab"><span>Solde disponible</span><button class="eye" data-a="eye">${hide?'Afficher':'Masquer'}</button></div>
    <div class="big num">${H(bal.total)}</div>
@@ -607,7 +607,7 @@ function start(saved){
     if(!db){clearTimeout(timer);setSync('Non connecté');render();return}
     setSync('Synchronisation…');
     const sub=(col,key,order,lim)=>{let q=db.collection(col);if(order)q=q.orderBy(order,'desc').limit(lim);
-      q.onSnapshot(snap=>{S[key]=snap.docs.map(d=>({id:did(d),...d.data()}));if(key==='products'){S.loaded.p=true;clearTimeout(timer);setSync('À jour')}refresh()},err=>{console.error(col,err);if(key==='products')setSync('Erreur')})};
+      q.onSnapshot(snap=>{S[key]=snap.docs.map(d=>({id:did(d),...d.data()}));if(key==='products'){S.loaded.p=true;clearTimeout(timer);S.noAccess=!snap.docs.length;setSync(S.noAccess?'Pas d\'accès':'À jour')}refresh()},err=>{console.error(col,err);if(key==='products')setSync('Erreur')})};
     sub('products','products');sub('sales','sales','at',1500);sub('losses','losses','at',500);sub('entries','entries','at',500);
     sub('expenses','expenses','at',1000);sub('moves','moves','at',500);sub('clients','clients');sub('suppliers','suppliers');
     db.doc('settings/main').onSnapshot(d=>{if(d.exists){S.settings={initial:{},...d.data()};refresh()}},err=>console.error(err));
