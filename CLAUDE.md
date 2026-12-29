@@ -55,3 +55,10 @@ Demandée par le propriétaire le 17/12/2026 pour toutes les futures promos.
 - Montage vidéo : travailler directement jusqu'au bout, sans demander d'accord à chaque étape. (La règle n°1 reste valable pour tout ce qui touche la boutique.)
 - Dans la vidéo, choisir les couleurs, les effets et les enchaînements dont le sujet a besoin (ex. ciel bleu et vrai soleil pour une crème solaire). Les couleurs de la marque ne sont obligatoires que sur l'écran de fin.
 - Police nette et très lisible : Poppins 800, texte clair (blanc, deuxième ligne jaune) avec ombre douce. Exemple : `video-agent/takes/eucerin-oil/scene.js`.
+
+## Choix du propriétaire du 29/12/2026 (soir, prioritaires)
+- Voix off en français : toujours la voix Émilie (`video-agent/voix-officielle.json`), débit normal et continu, sans pauses.
+- Style de toutes les vidéos : motion design 3D animé (moteur `video-agent/moteur/`), mélangé à ses vraies images.
+- Début : une scène qui intrigue tout de suite (ex. personnage 3D qui réfléchit, bulle de pensée), puis les mots arrivent en roulant (`anim(..., 'roule')`). Modèle : `video-agent/takes/spf-gardien/scene.js`.
+- Pas d'objet symbolique difficile à comprendre (la boule à facettes de l'Eucerin n'a pas été comprise) : montrer le vrai geste ou le vrai problème sur une personne.
+- Images filmées : celles que le propriétaire crée et met sur Drive. Catalogue : `video-agent/takes/bibliotheque/README.md`.

@@ -1,0 +1,4 @@
+{ "nom": "Émilie", "voice_id": "d3AXX0BlgJHYFCuH9X88", "modele": "eleven_v4", "langue": "français", "generations": 1,
+  "choisie_par_le_proprietaire": "2026-12-29", "usage": "toutes les voix off en français, sauf demande contraire",
+  "reglages": "texte en phrases liées (virgules plutôt que points), pauses ramenées à 0,17 s maximum, voix à -16 LUFS",
+  "attention": "publication commerciale seulement avec un abonnement ElevenLabs payant (à confirmer avec le propriétaire)" }
