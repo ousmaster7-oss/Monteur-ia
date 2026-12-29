@@ -20,7 +20,7 @@ Demandée par le propriétaire le 17/12/2026 pour toutes les futures promos.
 - Pas de musique dans le fichier : le propriétaire ajoute un son tendance dans TikTok/Instagram. Bruitages vers -20 LUFS (environ 6 dB sous la musique).
 - Couleurs vidéo : vert sapin #2F3B28 / #1F2A18, vert clair #D9E4C8, crème #F3F5EE. Accents selon l'occasion (rouge et or à Noël). Jamais d'orange.
 - Police des titres épaisse et arrondie (Fredoka 700, video-agent/promo-noel/fonts/). Texte toujours lisible, jamais coupé, dans la zone sûre (x 80 à 920, y 250 à 1450 sur 1080x1920), loin des boutons TikTok/Instagram.
-- Logo au début, djolofboutiksn.com à la fin.
+- Pas de logo au début (demande du 29/12/2026). Fin : voir « Règles visuelles » ci-dessous.
 - Un NOUVEAU concept à chaque vidéo, adapté à l'occasion (Tabaski, Saint-Valentin, Black Friday, nouveautés…). Ne jamais recopier une vidéo de référence ni une vidéo précédente scène par scène.
 - Avant de livrer : planche contact (1 image/s) de la vidéo et de la référence, et vérification qu'aucune scène ne la copie.
 - Exemple : video-agent/promo-noel/cadeau.cjs (« Le Cadeau Djolof »).
@@ -40,3 +40,12 @@ Demandée par le propriétaire le 17/12/2026 pour toutes les futures promos.
 - Deux sortes de vidéos : voix off en français (voix de synthèse ElevenLabs) et voix off en wolof enregistrée par le propriétaire. Pour le wolof : montage seulement, la voix est gardée telle quelle.
 - Voix ElevenLabs : le plan gratuit n'a pas de licence commerciale. Ne pas livrer pour publication une voix faite sur le plan gratuit.
 - Caler les textes sur les mots de la voix : exemple `video-agent/motion-lune/voix.json`. Mixage : voix -16 LUFS, bruitages environ 10 dB dessous.
+
+## Règles visuelles (retours du propriétaire du 29/12/2026, vidéo Celimax)
+- Début : montrer tout de suite le vrai problème sur une vraie personne, visible sans réfléchir. Pas de peau en image de synthèse.
+- Montrer une personne qui utilise le produit quand les images existent.
+- Fonds blancs ou très clairs derrière les produits. Pas de noir ni de vert foncé.
+- Logo toujours sans fond ni carré blanc (`marque/logo-transparent.png`).
+- Fin, de haut en bas : logo, « Disponible dès maintenant », djolofboutiksn.com, puis WhatsApp et le numéro 76 144 23 02 en très grand (au Sénégal, les clientes appellent ou écrivent au numéro).
+- Quand la voix parle d'un autre produit (crème solaire…), montrer ce produit-là, pris sur le site et en stock, pas le produit principal.
+- Images d'autres créatrices : prévenir le propriétaire (accord nécessaire), cadrer sur le visage et le cou, ne jamais présenter leur peau comme un résultat du produit.
