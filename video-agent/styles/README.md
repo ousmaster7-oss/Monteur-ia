@@ -10,3 +10,5 @@ Avant chaque nouvelle vidéo : relire cette liste, proposer le ou les styles qui
 | 00 | [Promo voix off + écrans texte](00-djolof-promo-noel-v3/fiche.md) | Djolof Boutik, Noël 2026 (validée) | Annonce d'une promo, code, dates, conditions | Quelques plans de personnes (ou existants) |
 | 01 | [Jeu filmé + générique typographique 3 couleurs](01-skin-biology-jeu-du-mime/fiche.md) | Skin Biology, « Le jeu du mime » | Série engageante, faire connaître des produits par le jeu | Oui : 3 participantes, salon, 2 angles |
 | 02 | [Motion design 3D produit](02-motion-3d-lune/fiche.md) | Djolof Boutik, démo « La Lune Berry » | Mettre un seul produit en valeur, lancement, nouveauté | Non : une photo nette du produit suffit |
+| 03 | [Fiche produit animée](03-fiche-produit-animee/fiche.md) | Univers Cosmétiques (concurrent : ne rien copier) | Présenter un produit à partir d'une objection | Quelques plans du produit |
+| 04 | [Explication d'un chiffre](04-explication-chiffree/fiche.md) | Les Petits Prödiges, Avène, MIMA | Vidéo éducative, corriger une idée fausse | Non |
