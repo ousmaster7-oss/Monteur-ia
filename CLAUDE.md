@@ -33,3 +33,10 @@ Demandée par le propriétaire le 17/12/2026 pour toutes les futures promos.
 - Petites vidéos : envoyées directement dans la conversation depuis le téléphone.
 - Vidéos lourdes ou nombreuses : lien Google Drive (« Tous les utilisateurs disposant du lien »), puis `bash video-agent/recevoir.sh "<lien>" nom-du-projet`.
 - Montage : mélanger ses vraies images avec le motion design du style 02 (video-agent/styles/02-motion-3d-lune), niveau validé par le propriétaire le 29/12/2026.
+
+## Règles de contenu des vidéos (demande du propriétaire du 29/12/2026)
+- Jamais de prix dans les vidéos : envoyer les clients sur djolofboutiksn.com.
+- Si le propriétaire ne donne pas le nom ou les infos du produit : les chercher sur le site (fiche produit), ne rien inventer.
+- Deux sortes de vidéos : voix off en français (voix de synthèse ElevenLabs) et voix off en wolof enregistrée par le propriétaire. Pour le wolof : montage seulement, la voix est gardée telle quelle.
+- Voix ElevenLabs : le plan gratuit n'a pas de licence commerciale. Ne pas livrer pour publication une voix faite sur le plan gratuit.
+- Caler les textes sur les mots de la voix : exemple `video-agent/motion-lune/voix.json`. Mixage : voix -16 LUFS, bruitages environ 10 dB dessous.

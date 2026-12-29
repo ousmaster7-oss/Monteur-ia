@@ -117,7 +117,10 @@ function text(str, { size = 150, color = C.creme, y = 0, x = 0, f = 'titre', sce
     const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthTest: false, depthWrite: false, toneMapped: false })); q.userData = { x: pos[i] - tot / 2 + w / 2 - size * .15, y: -(h / 2 - size * 1.0) - size * .36, i }; q.renderOrder = order; g.add(q); });
   g.position.set(x, y, 0); g.userData = { n: cs.length, size, tot, x, y }; scene.add(g); return g; }
 // t = temps depuis l'entrée ; out = temps depuis la sortie (<0 : pas encore)
-function anim(g, t, { out = -1, style = 'rise', st = .028 } = {}) { g.visible = t > 0 && out < .5; if (!g.visible) return; const S = g.userData.size;
+let VOIX = null, tOut = 0;
+const warp = t => { if (!VOIX) return t; const w = VOIX.warp; let i = 0; while (i < w.length - 2 && t >= w[i + 1][0]) i++; const [a, b] = w[i], [c, d] = w[i + 1]; return b + (d - b) * clamp((t - a) / (c - a)); };
+function anim(g, t, o = {}) { const v = VOIX && VOIX.txt[Object.keys(T).find(k => T[k] === g)]; v ? anim0(g, tOut - v[0], { ...o, out: tOut - v[1] }) : anim0(g, t, o); }
+function anim0(g, t, { out = -1, style = 'rise', st = .028 } = {}) { g.visible = t > 0 && out < .5; if (!g.visible) return; const S = g.userData.size;
   g.children.forEach(q => { const u = q.userData, k = t - u.i * st, s = spring(k, 1.7, 9), a = seg(k, 0, .09); let y = 0, x = 0, r = 0, sc = 1, al = a;
     if (style === 'rise') { y = (1 - s) * -S * .95; r = (1 - s) * -.35; }
     if (style === 'pop') { sc = Math.max(.001, spring(k, 2.1, 9)); r = (1 - s) * .3; }
@@ -129,6 +132,7 @@ const img = async (url, w, scene, order) => { const t = await new THREE.TextureL
 const disc = (col, order, scene = front) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 128), new THREE.MeshBasicMaterial({ color: col, depthTest: false, depthWrite: false, transparent: true, toneMapped: false })); m.renderOrder = order; scene.add(m); return m; };
 let T = {}, trou, irisR, logo, dot, dotE, iris, pill, pillT;
 export async function init() {
+  if (new URLSearchParams(location.search).get('voix')) VOIX = await (await fetch('/voix.json')).json();
   await Promise.all(['600', '700'].map(k => document.fonts.load(`${k} 40px Fredoka`)));
   label.material.alphaMap = await labelTex(); label.material.needsUpdate = true; label.renderOrder = 0; bodyM.children[3].material = label.material;
   logo = await img('/logo.png', 750, front, 31); iris = disc(C.creme, 30); dot = disc(C.rose, 33); irisR = disc('#c9405c', 29); trou = new THREE.Mesh(new THREE.RingGeometry(1, 400, 160, 1), new THREE.MeshBasicMaterial({ color: C.creme, depthTest: false, depthWrite: false, toneMapped: false, transparent: true })); trou.renderOrder = 30; front.add(trou); 
@@ -205,8 +209,8 @@ function update(t, cut) {
 const cutAt = t => { let i = 0; while (i < CUTS.length - 2 && t >= CUTS[i + 1] - 1e-6) i++; return i; };
 const right = new THREE.Vector3(), up = new THREE.Vector3(), fwd = new THREE.Vector3();
 export function frame(t, N = 10, shutter = .55) {
-  renderer.setRenderTarget(rtAcc); renderer.setClearColor(0, 1); renderer.clear(); const cut = cutAt(t); mAdd.uniforms.k.value = 1 / N;
-  for (let s = 0; s < N; s++) { const h2 = (s * .5 + .25) % 1, jx = ((s * .7548777) % 1) - .5, jy = ((s * .5698403) % 1) - .5; update(Math.min(t + (s / N) * shutter / FPS, CUTS[cut + 1] - 1e-4), cut);
+  renderer.setRenderTarget(rtAcc); renderer.setClearColor(0, 1); renderer.clear(); const cut = cutAt(warp(t)); mAdd.uniforms.k.value = 1 / N;
+  for (let s = 0; s < N; s++) { const h2 = (s * .5 + .25) % 1, jx = ((s * .7548777) % 1) - .5, jy = ((s * .5698403) % 1) - .5; tOut = t + (s / N) * shutter / FPS; update(Math.min(warp(tOut), CUTS[cut + 1] - 1e-4), cut);
     if (aperture) { cam.updateMatrixWorld(); cam.matrixWorld.extractBasis(right, up, fwd); const r = Math.sqrt((s + .5) / N) * aperture, a = s * 2.39996; const p = cam.position.clone().addScaledVector(fwd, -focus); cam.position.addScaledVector(right, r * Math.cos(a)).addScaledVector(up, r * Math.sin(a)); cam.lookAt(p); }
     cam.setViewOffset(W, H, jx, jy - shift, W, H); ortho.setViewOffset(W, H, jx, jy, W, H);
     renderer.setRenderTarget(rtOne); renderer.clear(); renderer.render(bg, ortho); renderer.clearDepth(); renderer.render(world, cam); renderer.clearDepth(); renderer.render(front, ortho); pass(mAdd, rtAcc); }
