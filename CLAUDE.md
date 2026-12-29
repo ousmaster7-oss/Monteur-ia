@@ -28,3 +28,8 @@ Demandée par le propriétaire le 17/12/2026 pour toutes les futures promos.
 ## Bibliothèque de styles (demande du propriétaire du 21/12/2026)
 - Quand le propriétaire envoie une vidéo dont il aime le montage : l'analyser (planche contact, structure minutée, typo, couleurs, transitions, son) et l'enregistrer dans `video-agent/styles/NN-nom/` (`fiche.md` + planches + vidéo), puis ajouter une ligne au tableau de `video-agent/styles/README.md`.
 - Avant chaque nouvelle vidéo : relire `video-agent/styles/README.md` et proposer le style qui convient. S'inspirer des techniques, jamais recopier les scènes, textes ou l'identité d'une autre marque.
+
+## Recevoir les vidéos du propriétaire (depuis le 29/12/2026)
+- Petites vidéos : envoyées directement dans la conversation depuis le téléphone.
+- Vidéos lourdes ou nombreuses : lien Google Drive (« Tous les utilisateurs disposant du lien »), puis `bash video-agent/recevoir.sh "<lien>" nom-du-projet`.
+- Montage : mélanger ses vraies images avec le motion design du style 02 (video-agent/styles/02-motion-3d-lune), niveau validé par le propriétaire le 29/12/2026.

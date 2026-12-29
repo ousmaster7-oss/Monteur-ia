@@ -1,6 +1,6 @@
 # 02 · Motion design 3D produit (« La Lune Berry »)
 
-Démo du 29/12/2026, à valider par le propriétaire. 12,6 s, 1080x1920, 30 i/s. Code : `video-agent/motion-lune/` (`scene.js`, `render.cjs`).
+Démo du 29/12/2026. Niveau validé par le propriétaire le 29/12/2026. 12,6 s, 1080x1920, 30 i/s. Code : `video-agent/motion-lune/` (`scene.js`, `render.cjs`).
 
 **Idée** : le point du « j » du logo devient une lune, la lune se révèle être le couvercle du pot, il tombe (CLAC), la nuit passe, puis la lune revient se poser sur le « j ». Une seule forme (le rond) relie toutes les scènes.
 
