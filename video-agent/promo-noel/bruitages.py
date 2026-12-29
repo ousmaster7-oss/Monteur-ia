@@ -180,10 +180,21 @@ def tampon():  # tampon encreur posé fort : choc sourd + claquement de papier
     sl = hp(NZ[:len(t)], .8) * np.exp(-t / .012) * .55
     return np.tanh(1.6 * (th + sl))
 
-SONS = dict(chute=chute, boum=boum, boing=boing, swish=swish, whoosh=whoosh, swipe=swipe, dechirure=dechirure, pop=pop,
+def frappe():  # ballon frappé
+    t = T(.16); ph = 2 * np.pi * np.cumsum(95 + 210 * np.exp(-t / .012)) / SR
+    return np.sin(ph) * np.exp(-t / .035) + lp(NZ[int(rng.random() * 9000):][:len(t)], .4) * np.exp(-t / .006) * .5
+def filet():  # ballon dans le filet
+    t = T(.35); return hp(lp(NZ[:len(t)], .3), .9) * np.exp(-t / .09) * 1.6 + np.sin(2 * np.pi * 85 * t) * np.exp(-t / .07) * .8
+def sifflet():  # sifflet d'arbitre
+    t = T(.42); r = np.sin(2 * np.pi * 38 * t); ph = 2 * np.pi * np.cumsum(2750 + 90 * r) / SR
+    return (np.sin(ph) + .4 * np.sin(1.31 * ph)) * (.65 + .35 * r) * np.minimum(1, t / .012) * np.clip((.42 - t) / .05, 0, 1) * .5
+def tic():  # chronomètre
+    t = T(.04); return np.sin(2 * np.pi * 2900 * t) * np.exp(-t / .004) + np.sin(2 * np.pi * 900 * t) * np.exp(-t / .006) * .5
+
+SONS = dict(frappe=frappe, filet=filet, sifflet=sifflet, tic=tic, chute=chute, boum=boum, boing=boing, swish=swish, whoosh=whoosh, swipe=swipe, dechirure=dechirure, pop=pop,
             ding=ding, scintille=scintille, caisse=caisse, moteur=moteur, klaxon=klaxon, grelots=grelots,
             moteur_accel=moteur_accel, moteur_loin=moteur_loin, freins=freins, petard=petard, foule=foule, levier=levier, rouleaux=rouleaux, clac=clac, tremble=tremble, jackpot=jackpot, touche=touche, hmm=hmm, bzzz=bzzz, tampon=tampon)
-GAIN = dict(chute=.7, boum=1, boing=.8, swish=.6, whoosh=.7, swipe=.7, dechirure=.8, pop=.55, ding=.6, scintille=.45, caisse=.8, moteur=.7, klaxon=.6, grelots=.5,
+GAIN = dict(frappe=.6, filet=.8, sifflet=.45, tic=.4, chute=.7, boum=1, boing=.8, swish=.6, whoosh=.7, swipe=.7, dechirure=.8, pop=.55, ding=.6, scintille=.45, caisse=.8, moteur=.7, klaxon=.6, grelots=.5,
             moteur_accel=.8, moteur_loin=.6, freins=.55, petard=.9, foule=.7, levier=.7, rouleaux=.5, clac=.75, tremble=.7, jackpot=.6, touche=.5, hmm=.8, bzzz=.6, tampon=1)
 for e in EV:
     t, k = e[0], e[1]; g = (e[2] if len(e) > 2 else 1) * GAIN[k]; s = SONS[k]() * g
