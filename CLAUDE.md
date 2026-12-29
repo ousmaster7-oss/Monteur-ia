@@ -46,6 +46,7 @@ Demandée par le propriétaire le 17/12/2026 pour toutes les futures promos.
 - Montrer une personne qui utilise le produit quand les images existent.
 - Fonds blancs ou très clairs derrière les produits. Pas de noir ni de vert foncé.
 - Logo toujours sans fond ni carré blanc (`marque/logo-transparent.png`).
-- Fin, de haut en bas : logo, « Disponible dès maintenant », djolofboutiksn.com, puis WhatsApp et le numéro 76 144 23 02 en très grand (au Sénégal, les clientes appellent ou écrivent au numéro).
+- Fin, de haut en bas : logo, « Disponible dès maintenant », djolofboutiksn.com, puis WhatsApp et le numéro 76 144 23 02 bien visible (au Sénégal, les clientes appellent ou écrivent au numéro). « Disponible dès maintenant » et WhatsApp : même étiquette vert foncé #0A4025, texte blanc, taille de la version 3 de Celimax.
 - Quand la voix parle d'un autre produit (crème solaire…), montrer ce produit-là, pris sur le site et en stock, pas le produit principal.
 - Images d'autres créatrices : prévenir le propriétaire (accord nécessaire), cadrer sur le visage et le cou, ne jamais présenter leur peau comme un résultat du produit.
+- Netteté : rendu en 1440x2560 (`Q=1.3333333333`), et petits extraits (moins de 1080 de large) agrandis avec `video-agent/outils/nettete.py`, mélange 0,6 pour garder les vraies marques de la peau. Mieux : demander la vidéo d'origine du téléphone, pas un téléchargement TikTok.

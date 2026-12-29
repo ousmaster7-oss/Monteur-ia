@@ -8,17 +8,17 @@ export const spring = (t, f = 2.6, d = 7) => t <= 0 ? 0 : 1 - Math.exp(-d * t) *
 export const shake = (t, a) => t < 0 ? [0, 0] : [Math.sin(t * 95) * a * Math.exp(-t * 9), Math.cos(t * 78) * a * Math.exp(-t * 9)];
 const Q = +(new URLSearchParams(location.search).get('q') || 1);
 export const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
-renderer.setPixelRatio(1); renderer.setSize(W * Q, H * Q, false); renderer.autoClear = false; document.body.appendChild(renderer.domElement);
+renderer.setPixelRatio(1); renderer.setSize(Math.round(W * Q), Math.round(H * Q), false); renderer.autoClear = false; document.body.appendChild(renderer.domElement);
 const rtO = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter };
-const rtOne = new THREE.WebGLRenderTarget(W * Q, H * Q, rtO), rtAcc = new THREE.WebGLRenderTarget(W * Q, H * Q, { ...rtO, type: THREE.FloatType, depthBuffer: false });
+const rtOne = new THREE.WebGLRenderTarget(Math.round(W * Q), Math.round(H * Q), rtO), rtAcc = new THREE.WebGLRenderTarget(Math.round(W * Q), Math.round(H * Q), { ...rtO, type: THREE.FloatType, depthBuffer: false });
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsS = new THREE.Scene().add(fsq), fsC = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 export const VS = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const mAdd = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'varying vec2 v;uniform sampler2D a;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(a,v).rgb,vec3(6.))*k,1.);}', uniforms: { a: { value: rtOne.texture }, k: { value: 1 } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, depthTest: false, depthWrite: false });
 const mFin = new THREE.ShaderMaterial({ vertexShader: VS, depthTest: false, depthWrite: false, uniforms: { a: { value: rtAcc.texture }, b: { value: null }, vig: { value: .3 }, bl: { value: .4 }, seed: { value: 0 }, fl: { value: 0 } },
   fragmentShader: `varying vec2 v;uniform sampler2D a,b;uniform float vig,bl,seed,fl;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+seed)*43758.5453);}
   vec3 tm(vec3 c){float x=max(c.r,max(c.g,c.b));if(x<.8)return c;float d=.2;float n=1.-d*d/(x+d-.8);c*=n/x;float g=1.-1./(.12*(x-n)+1.);return mix(c,vec3(n),g);}
-  void main(){vec2 d=v-.5;float r=dot(d,d);vec2 o=d*r*.006;vec3 c=vec3(texture2D(a,v+o).r,texture2D(a,v).g,texture2D(a,v-o).b);c+=texture2D(b,v).rgb*bl;c*=1.-vig*smoothstep(.12,.62,r);
-  c=mix(c,vec3(1.,.99,.95),fl);c=tm(c);c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));c+=(h(v*vec2(1080.,1920.))-.5)*.018;gl_FragColor=vec4(c,1.);}` });
+  void main(){vec2 d=v-.5;float r=dot(d,d);vec2 o=d*r*.0015;vec3 c=vec3(texture2D(a,v+o).r,texture2D(a,v).g,texture2D(a,v-o).b);c+=texture2D(b,v).rgb*bl;c*=1.-vig*smoothstep(.12,.62,r);
+  c=mix(c,vec3(1.,.99,.95),fl);c=tm(c);c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));c+=(h(v*vec2(1080.,1920.))-.5)*.008;gl_FragColor=vec4(c,1.);}` });
 export const fin = mFin.uniforms;
 const bw = 270, bh = 480, bA = new THREE.WebGLRenderTarget(bw, bh, rtO), bB = new THREE.WebGLRenderTarget(bw, bh, rtO);
 const mBlur = new THREE.ShaderMaterial({ vertexShader: VS, depthTest: false, depthWrite: false, uniforms: { a: { value: null }, d: { value: new THREE.Vector2() }, th: { value: 0 } }, fragmentShader: 'varying vec2 v;uniform sampler2D a;uniform vec2 d;uniform float th;void main(){vec3 s=vec3(0.);float w=0.;for(int i=-14;i<=14;i++){float g=exp(-float(i*i)/70.);vec3 c=texture2D(a,v+d*float(i)).rgb;if(th>0.)c=max(c-th,vec3(0.));s+=c*g;w+=g;}gl_FragColor=vec4(s/w,1.);}' });
