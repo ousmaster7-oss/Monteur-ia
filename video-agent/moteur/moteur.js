@@ -36,7 +36,7 @@ export const phys = o => new THREE.MeshPhysicalMaterial(o);
 const flat = o => new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, ...o });
 const FF = { titre: '700 {}px Fredoka', fin: '600 {}px Fredoka' };
 export function text(str, { size = 150, color = '#F3F5EE', y = 0, x = -30, f = 'titre', scene = front, track = -.012, order = 20 } = {}) {
-  const [, m] = cv(4, 4), font = FF[f].replace('{}', size); m.font = font; const g = new THREE.Group(), cs = [...str], pos = cs.map((_, i) => m.measureText(str.slice(0, i)).width + i * size * track), tot = m.measureText(str).width + (cs.length - 1) * size * track;
+  const [, m] = cv(4, 4), font = FF[f].replace('{}', size); m.font = font; const g = new THREE.Group(), cs = [...str], pos = cs.map((c, i) => m.measureText(str.slice(0, i + 1)).width - m.measureText(c).width + i * size * track), tot = m.measureText(str).width + (cs.length - 1) * size * track;
   if (tot > 850) console.error('TEXTE TROP LARGE', str, Math.round(tot));
   cs.forEach((ch, i) => { if (ch === ' ') return; const w = Math.ceil(m.measureText(ch).width + size * .3), h = Math.ceil(size * 1.4), [c, k] = cv(w * 1.5, h * 1.5); k.scale(1.5, 1.5); k.font = font; k.fillStyle = color; k.fillText(ch, size * .15, size); const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), flat({ map: tex(c) })); q.userData = { x: pos[i] - tot / 2 + w / 2 - size * .15, y: -(h / 2 - size) - size * .36, i }; q.renderOrder = order; g.add(q); });
   g.position.set(x, y, 0); g.userData = { size, tot }; scene.add(g); return g; }
