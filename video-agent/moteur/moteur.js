@@ -14,10 +14,10 @@ const rtOne = new THREE.WebGLRenderTarget(Math.round(W * Q), Math.round(H * Q), 
 const fsq = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), fsS = new THREE.Scene().add(fsq), fsC = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 export const VS = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const mAdd = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'varying vec2 v;uniform sampler2D a;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(a,v).rgb,vec3(6.))*k,1.);}', uniforms: { a: { value: rtOne.texture }, k: { value: 1 } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, depthTest: false, depthWrite: false });
-const mFin = new THREE.ShaderMaterial({ vertexShader: VS, depthTest: false, depthWrite: false, uniforms: { a: { value: rtAcc.texture }, b: { value: null }, vig: { value: .3 }, bl: { value: .4 }, seed: { value: 0 }, fl: { value: 0 } },
-  fragmentShader: `varying vec2 v;uniform sampler2D a,b;uniform float vig,bl,seed,fl;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+seed)*43758.5453);}
+const mFin = new THREE.ShaderMaterial({ vertexShader: VS, depthTest: false, depthWrite: false, uniforms: { a: { value: rtAcc.texture }, b: { value: null }, vig: { value: .3 }, bl: { value: .4 }, seed: { value: 0 }, fl: { value: 0 }, mv: { value: new THREE.Vector2() }, mb: { value: new THREE.Vector2() }, zm: { value: 1 }, zb: { value: 0 }, ro: { value: 0 } },
+  fragmentShader: `varying vec2 v;uniform sampler2D a,b;uniform float vig,bl,seed,fl,zm,zb,ro;uniform vec2 mv,mb;vec2 mi(vec2 p){return 1.-abs(mod(p,2.)-1.);}float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+seed)*43758.5453);}
   vec3 tm(vec3 c){float x=max(c.r,max(c.g,c.b));if(x<.8)return c;float d=.2;float n=1.-d*d/(x+d-.8);c*=n/x;float g=1.-1./(.12*(x-n)+1.);return mix(c,vec3(n),g);}
-  void main(){vec2 d=v-.5;float r=dot(d,d);vec2 o=d*r*.0015;vec3 c=vec3(texture2D(a,v+o).r,texture2D(a,v).g,texture2D(a,v-o).b);c+=texture2D(b,v).rgb*bl;c*=1.-vig*smoothstep(.12,.62,r);
+  void main(){vec2 d=v-.5;float r=dot(d,d);vec2 o=d*r*.0015;vec3 c;if(zm!=1.||zb>0.||ro!=0.||dot(mv,mv)+dot(mb,mb)>0.){vec2 e=d*vec2(1.,1.7778);float cs=cos(ro),sn=sin(ro);e=mat2(cs,-sn,sn,cs)*e;vec2 p=e/vec2(1.,1.7778)/zm+.5+mv;c=vec3(0.);float j=h(v*913.)-.5;for(int i=0;i<24;i++){float q=(float(i)+j)/23.-.5;vec2 s=mi((p-.5-mv)*(1.+zb*q)+.5+mv+mb*q);c+=texture2D(a,s).rgb+texture2D(b,s).rgb*bl;}c/=24.;}else{c=vec3(texture2D(a,v+o).r,texture2D(a,v).g,texture2D(a,v-o).b);c+=texture2D(b,v).rgb*bl;}c*=1.-vig*smoothstep(.12,.62,r);
   c=mix(c,vec3(1.,.99,.95),fl);c=tm(c);c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));c+=(h(v*vec2(1080.,1920.))-.5)*.008;gl_FragColor=vec4(c,1.);}` });
 export const fin = mFin.uniforms;
 const bw = 270, bh = 480, bA = new THREE.WebGLRenderTarget(bw, bh, rtO), bB = new THREE.WebGLRenderTarget(bw, bh, rtO);
@@ -34,11 +34,12 @@ export const cv = (w, h) => { const c = document.createElement('canvas'); c.widt
 export const tex = (c, srgb = true) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 export const phys = o => new THREE.MeshPhysicalMaterial(o);
 const flat = o => new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, ...o });
-const FF = { titre: '700 {}px Fredoka', fin: '600 {}px Fredoka' };
-export function text(str, { size = 150, color = '#F3F5EE', y = 0, x = -30, f = 'titre', scene = front, track = -.012, order = 20 } = {}) {
+const FF = { titre: '700 {}px Fredoka', fin: '600 {}px Fredoka', net: '800 {}px Poppins', net7: '700 {}px Poppins' };
+export function text(str, { size = 150, color = '#F3F5EE', y = 0, x = -30, f = 'titre', scene = front, track = -.012, order = 20, ombre = 0 } = {}) {
   const [, m] = cv(4, 4), font = FF[f].replace('{}', size); m.font = font; const g = new THREE.Group(), cs = [...str], pos = cs.map((c, i) => m.measureText(str.slice(0, i + 1)).width - m.measureText(c).width + i * size * track), tot = m.measureText(str).width + (cs.length - 1) * size * track;
+  if (tot > 850 && ombre) return text(str, { size: size * 848 / tot, color, y, x, f, scene, track, order, ombre });
   if (tot > 850) console.error('TEXTE TROP LARGE', str, Math.round(tot));
-  cs.forEach((ch, i) => { if (ch === ' ') return; const w = Math.ceil(m.measureText(ch).width + size * .3), h = Math.ceil(size * 1.4), [c, k] = cv(w * 1.5, h * 1.5); k.scale(1.5, 1.5); k.font = font; k.fillStyle = color; k.fillText(ch, size * .15, size); const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), flat({ map: tex(c) })); q.userData = { x: pos[i] - tot / 2 + w / 2 - size * .15, y: -(h / 2 - size) - size * .36, i }; q.renderOrder = order; g.add(q); });
+  cs.forEach((ch, i) => { if (ch === ' ') return; const w = Math.ceil(m.measureText(ch).width + size * .3), h = Math.ceil(size * 1.4), [c, k] = cv(w * 1.5, h * 1.5); k.scale(1.5, 1.5); k.font = font; k.fillStyle = color; if (ombre) { k.shadowColor = `rgba(8,24,60,${ombre})`; k.shadowBlur = size * .13; k.shadowOffsetY = size * .035; } k.fillText(ch, size * .15, size); const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), flat({ map: tex(c) })); q.userData = { x: pos[i] - tot / 2 + w / 2 - size * .15, y: -(h / 2 - size) - size * .36, i }; q.renderOrder = order; g.add(q); });
   g.position.set(x, y, 0); g.userData = { size, tot }; scene.add(g); return g; }
 // e = [entrée, sortie] en secondes de la vidéo
 export function anim(g, e, style = 'rise', st = .026) { const t = vue.t - e[0], out = vue.t - (e[1] ?? 99); g.visible = t > 0 && out < .5; if (!g.visible) return; const S = g.userData.size;

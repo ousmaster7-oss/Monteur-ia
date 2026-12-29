@@ -1,0 +1,23 @@
+// Ciel, vrai soleil, reflets d'objectif, enchaînements et titres clairs, communs aux vidéos solaires.
+import { THREE, lerp, seg, bg, world, front, vue, fin, ecran, studio, text } from 'moteur';
+import { ENV, key } from 'commun';
+let ciel, halo; export const cielU = () => ciel.material.uniforms;
+const BRUIT = 'float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+17.;a*=.5;}return s;}';
+export function faireCiel() {
+  ciel = ecran(`varying vec2 v;uniform vec3 ha,ba,sc;uniform vec2 sp;uniform float sz,ra,nu,T,o;${BRUIT}
+  void main(){vec3 k=mix(ba,ha,smoothstep(.02,.8,v.y));vec2 q=vec2(v.x*1.5+T*.05,v.y*3.4);float f=fb(q+.9*fb(q*.8+T*.02));float c=smoothstep(.42,.74,f)*nu*smoothstep(.72,.28,v.y);k=mix(k,mix(vec3(.80,.88,.97),vec3(1.),smoothstep(.5,.8,f))*mix(vec3(1.),sc,.25),c);
+  vec2 d=(v-sp)*vec2(1.,1.7778);float r=length(d),a=atan(d.y,d.x);float g=exp(-r*r/(sz*sz*5.))*.75+.16*sz/(r+sz*.5);float w=pow(.5+.5*sin(a*9.+T*.5),6.)*.6+pow(.5+.5*sin(a*14.-T*.35+1.),10.)*.7+.35*pow(.5+.5*sin(a*31.+T*.2),4.);k+=sc*o*(g+ra*w*exp(-r*3.2)*smoothstep(sz*.7,sz*1.5,r)*.6);k=mix(k,vec3(2.1,1.95,1.45),o*smoothstep(sz,sz*.88,r));gl_FragColor=vec4(k,1.);}`,
+    { ha: { value: new THREE.Color() }, ba: { value: new THREE.Color() }, sc: { value: new THREE.Color() }, sp: { value: new THREE.Vector2() }, sz: { value: .1 }, ra: { value: 1 }, nu: { value: 1 }, T: { value: 0 }, o: { value: 1 } }, bg, -8);
+  halo = ecran(`varying vec2 v;uniform vec2 sp;uniform float o;float gh(vec2 c,float R){float r=length((v-c)*vec2(1.,1.7778));return smoothstep(R,R*.8,r)*(.35+.65*smoothstep(R*.4,R,r));}
+  void main(){vec2 d=(v-sp)*vec2(1.,1.7778);vec3 k=vec3(1.,.85,.5)*exp(-abs(d.y)*70.)*exp(-abs(d.x)*2.6)*.55;vec2 a=vec2(1.)-sp;k+=vec3(.5,.8,1.)*gh(mix(sp,a,.42),.035)*.22+vec3(1.,.7,.35)*gh(mix(sp,a,.62),.07)*.14+vec3(.6,1.,.7)*gh(mix(sp,a,.8),.03)*.2+vec3(1.,.55,.6)*gh(mix(sp,a,1.05),.11)*.1;gl_FragColor=vec4(k*o,1.);}`, { sp: { value: new THREE.Vector2() }, o: { value: 0 } }, front, 12, { transparent: true, blending: THREE.AdditiveBlending });
+  ENV.ciel = studio('#c2dbf0', [[4.2, 4.6, 3, 2.2, 2.2, '#fff3c8', 26], [-5, 1.6, 4, 2.4, 7, '#fff', 5], [5.4, 0, 2, 1.2, 7, '#fff', 4], [0, 6, 1, 7, 4, '#bfe0ff', 3], [0, -5, 0, 9, 9, '#fff', 1.1], [0, 1, -7, 9, 5, '#fff', 1.4]]);
+}
+export const JOUR = ['#1268d6', '#8fd0ff', '#ffe9a6'], CHAUD = ['#1b6fd0', '#ffd08a', '#ffd27a'], AUBE = ['#2f7fd8', '#ffc39a', '#ffd9a0'], FETE = ['#5b1fb8', '#ff4f8b', '#ffb36b'];
+export const melange = (a, b, k) => a.map((x, i) => '#' + new THREE.Color(x).lerp(new THREE.Color(b[i]), k).getHexString());
+export const air = (P, sx, sy, o = {}) => { ciel.visible = true; const u = ciel.material.uniforms; u.ha.value.set(P[0]); u.ba.value.set(P[1]); u.sc.value.set(P[2]); u.sp.value.set(sx, sy); u.sz.value = o.sz ?? .1; u.ra.value = o.ra ?? 1; u.nu.value = o.nu ?? 1; u.o.value = o.o ?? 1; u.T.value = vue.t; halo.visible = (o.fl ?? .8) > 0; halo.material.uniforms.sp.value.set(sx, sy); halo.material.uniforms.o.value = o.fl ?? .8; world.environment = ENV.ciel; world.environmentIntensity = .74; key.color.set('#fff0cf'); key.intensity = 1.5; key.position.set((sx - .5) * 12, 6, 5); };
+// PASSES[i] = enchaînement à l'entrée du plan i : ['w',x,y] fouetté, ['zi'] / ['zo'] zoom, ['fl'] éblouissement, ['ro'] tour
+export const enchainer = (PASSES, CUTS) => (i, l) => { const L = CUTS[i + 1] - CUTS[i]; fin.mv.value.set(0, 0); fin.mb.value.set(0, 0); fin.zm.value = 1; fin.zb.value = 0; fin.ro.value = 0; fin.fl.value = 0;
+  const f = (p, k, s) => { if (!p || k < .002) return; const [n, x, y] = p; if (n === 'w') { fin.mv.value.set(x * k * s, y * k * s); fin.mb.value.set(x * k * .32, y * k * .32); } if (n === 'zi') { fin.zm.value = s > 0 ? 1 + 1.8 * k : 1 - .45 * k; fin.zb.value = .5 * k; } if (n === 'zo') { fin.zm.value = s > 0 ? 1 - .45 * k : 1 + 1.6 * k; fin.zb.value = .5 * k; } if (n === 'fl') { fin.fl.value = k; fin.zm.value = 1 + .25 * k; fin.zb.value = .2 * k; } if (n === 'ro') { fin.ro.value = s * k * 1.5; fin.zm.value = 1 + .5 * k; fin.zb.value = .25 * k; } };
+  const e = seg(l, L - .16, L); if (e > 0) f(PASSES[i + 1], e * e, 1); else f(PASSES[i], (1 - seg(l, 0, .3)) ** 3, -1); };
+// titre clair : blanc (ou jaune) avec ombre douce, réduit tout seul s'il est trop large
+export const titre = (s, size, y, color = '#ffffff', o = {}) => text(s, { size, y, color, f: 'net', ombre: .55, track: -.02, ...o }); export const JAUNE = '#FFE45C';

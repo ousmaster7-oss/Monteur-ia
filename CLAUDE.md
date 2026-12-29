@@ -50,3 +50,8 @@ Demandée par le propriétaire le 17/12/2026 pour toutes les futures promos.
 - Quand la voix parle d'un autre produit (crème solaire…), montrer ce produit-là, pris sur le site et en stock, pas le produit principal.
 - Images d'autres créatrices : prévenir le propriétaire (accord nécessaire), cadrer sur le visage et le cou, ne jamais présenter leur peau comme un résultat du produit.
 - Netteté : rendu en 1440x2560 (`Q=1.3333333333`), et petits extraits (moins de 1080 de large) agrandis avec `video-agent/outils/nettete.py`, mélange 0,6 pour garder les vraies marques de la peau. Mieux : demander la vidéo d'origine du téléphone, pas un téléchargement TikTok.
+
+## Liberté de création dans les vidéos (demande du propriétaire du 29/12/2026, prioritaire sur les règles vidéo plus anciennes)
+- Montage vidéo : travailler directement jusqu'au bout, sans demander d'accord à chaque étape. (La règle n°1 reste valable pour tout ce qui touche la boutique.)
+- Dans la vidéo, choisir les couleurs, les effets et les enchaînements dont le sujet a besoin (ex. ciel bleu et vrai soleil pour une crème solaire). Les couleurs de la marque ne sont obligatoires que sur l'écran de fin.
+- Police nette et très lisible : Poppins 800, texte clair (blanc, deuxième ligne jaune) avec ombre douce. Exemple : `video-agent/takes/eucerin-oil/scene.js`.
