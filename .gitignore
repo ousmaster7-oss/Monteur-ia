@@ -38,3 +38,5 @@ video-agent/promo-noel/v3src/frames/
 video-agent/promo-noel/v3src/page.html
 video-agent/motion-lune/stills/
 video-agent/takes/**/source/
+video-agent/takes/**/clips/
+video-agent/takes/**/stills/
