@@ -57,8 +57,13 @@ Demandée par le propriétaire le 17/12/2026 pour toutes les futures promos.
 - Police nette et très lisible : Poppins 800, texte clair (blanc, deuxième ligne jaune) avec ombre douce. Exemple : `video-agent/takes/eucerin-oil/scene.js`.
 
 ## Choix du propriétaire du 29/12/2026 (soir, prioritaires)
-- Voix off en français : toujours la voix Émilie (`video-agent/voix-officielle.json`), débit normal et continu, sans pauses.
+- Voix off en français : toujours la voix Émilie (`video-agent/voix-officielle.json`). Pour qu'elle sonne vraie (mesuré sur ses références le 30/12/2026) : phrases courtes et complètes, presque pas de virgules au milieu, 2,7 à 3,1 mots par seconde, respirations de 0,3 à 0,4 s **entre** les phrases. Ne plus couper les pauses du fichier. Dire « sur Djolof Boutik », le site est écrit à l'écran.
 - Style de toutes les vidéos : motion design 3D animé (moteur `video-agent/moteur/`), mélangé à ses vraies images.
 - Début : une scène qui intrigue tout de suite (ex. personnage 3D qui réfléchit, bulle de pensée), puis les mots arrivent en roulant (`anim(..., 'roule')`). Modèle : `video-agent/takes/spf-gardien/scene.js`.
 - Pas d'objet symbolique difficile à comprendre (la boule à facettes de l'Eucerin n'a pas été comprise) : montrer le vrai geste ou le vrai problème sur une personne.
 - Images filmées : celles que le propriétaire crée et met sur Drive. Catalogue : `video-agent/takes/bibliotheque/README.md`.
+
+## Style préféré du propriétaire (30/12/2026)
+- Modèle : `video-agent/takes/eucerin-excuses/` (moteur `video-agent/moteur2d/`, style 05) : vraies photos de peaux foncées en cartes, cercles sur le problème, sous-titres calés sur la voix, flacon 3D, fonds clairs animés.
+- Photos et vidéos libres pour la publicité : Pexels (`images.pexels.com/photos/ID/pexels-photo-ID.jpeg?w=2200`, trouver l'ID avec une recherche web), Unsplash, Pixabay : autorisés dans l'environnement. Pas de photos Pinterest dans une publicité sans connaître leur auteur.
+- Ne jamais modifier la peau des personnes ni présenter une photo comme un résultat du produit. Cacher les produits d'autres marques.

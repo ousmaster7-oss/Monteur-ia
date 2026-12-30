@@ -12,3 +12,5 @@ Avant chaque nouvelle vidéo : relire cette liste, proposer le ou les styles qui
 | 02 | [Motion design 3D produit](02-motion-3d-lune/fiche.md) | Djolof Boutik, démo « La Lune Berry » | Mettre un seul produit en valeur, lancement, nouveauté | Non : une photo nette du produit suffit |
 | 03 | [Fiche produit animée](03-fiche-produit-animee/fiche.md) | Univers Cosmétiques (concurrent : ne rien copier) | Présenter un produit à partir d'une objection | Quelques plans du produit |
 | 04 | [Explication d'un chiffre](04-explication-chiffree/fiche.md) | Les Petits Prödiges, Avène, MIMA | Vidéo éducative, corriger une idée fausse | Non |
+| 05 | [Explication avec photos réelles et cartes](05-explication-photos-cartes/fiche.md) | Autre boutique (ne rien copier) | **Style préféré du propriétaire (30/12/2026)** : problème de peau puis produit | Non : photos Pexels ou du propriétaire |
+| 06 | [Promo avec grosse typo](06-promo-typo-choc/fiche.md) | Autre boutique (ne rien copier) | Publicité courte, promo datée | Non |

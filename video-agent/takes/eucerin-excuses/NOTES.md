@@ -1,0 +1,8 @@
+# Eucerin Oil Control : « Laisse-moi deviner » (30/12/2026)
+Trois cartes mystère se retournent : les trois raisons de ne pas mettre de crème solaire. Remplace la version avec la boule à facettes.
+
+**Voix** (Émilie, eleven_v4, session `PbJpYmsqTIpWbx88kOcz`, pauses non coupées) : Tu ne mets pas de crème solaire ? Laisse-moi deviner pourquoi. Un. Ça fait briller ta peau. Deux. Ça laisse des traces blanches. Trois. Tu as peur d'avoir des boutons. Le problème, c'est que le soleil fonce les marques laissées par tes boutons. Et ces marques peuvent rester des mois. La solution, c'est une crème faite pour ta peau. Celle-ci est pour les peaux grasses à tendance acnéique. C'est la Eucerin Oil Control. Sa texture est un gel-crème ultra-léger. Le toucher est sec et le fini est mat. C'est un SPF 50 plus qui protège des UVA et des UVB. Étale-la bien par petites touches. Mets-la le matin après tes soins. Et remets-en toutes les deux heures quand tu es dehors. Elle t'attend sur Djolof Boutik.
+
+**Images** : Pexels 7479518, 7479519, 10159328, 10159331, 5938601 (`px<ID>.jpg`, largeur 2200). `boutons.jpg` et `marques.jpg` : envoyées par le propriétaire, auteur inconnu (format 736 px de Pinterest), à vérifier ou remplacer avant une publicité payante.
+**Traces blanches** : la photo montre une crème blanche mal étalée, pas l'Eucerin. À remplacer par la vidéo du propriétaire quand il l'aura.
+**Refaire** : `node moteur/rendre.cjs takes/eucerin-excuses/flacon3d` avec `SNAP=0..28,100..128 Q=1.3333333333 N=4`, puis `detourer.py` ; `touches-det.png` = 10159331 recadrée (250,100,1350,1467), détourée avec rembg (isnet-general-use) ; `matin.jpg` = 5938601 recadrée (1050,0,2200,1467).

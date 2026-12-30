@@ -42,3 +42,8 @@ video-agent/takes/**/clips/
 video-agent/takes/**/stills/
 video-agent/takes/**/clips2/
 video-agent/takes/**/clips3/
+
+# Dépôt public : pas de visages ni de planches des vidéos de référence
+video-agent/takes/eucerin-excuses/img/
+video-agent/styles/05-*/*.jpg
+video-agent/styles/06-*/*.jpg
