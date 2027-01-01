@@ -1,0 +1,57 @@
+{
+ "settings": {
+  "name": "Awa",
+  "phrase": "Petit à petit.",
+  "habits": {
+   "0": "Lire",
+   "1": "Marcher",
+   "2": "Dormir tôt"
+  }
+ },
+ "month-2027-01": {
+  "g": {
+   "0": {
+    "t": "Objectif A"
+   },
+   "1": {
+    "t": "Objectif B"
+   },
+   "2": {
+    "t": "Objectif C"
+   }
+  },
+  "target": 100000
+ },
+ "pots": {
+  "food": {
+   "n": "Nourriture",
+   "k": "fix",
+   "o": 1
+  },
+  "shop": {
+   "n": "Épargne",
+   "k": "pct",
+   "o": 2,
+   "s": 50000,
+   "g": 500000
+  },
+  "work": {
+   "n": "Travail",
+   "k": "pct",
+   "o": 3,
+   "rest": true
+  },
+  "safe": {
+   "n": "Sécurité",
+   "k": "pct",
+   "o": 4,
+   "r": 500
+  }
+ },
+ "rule-2027-01": {
+  "food": 15000,
+  "shop": 40,
+  "work": 55,
+  "safe": 5
+ }
+}
